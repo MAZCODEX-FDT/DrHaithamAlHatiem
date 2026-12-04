@@ -9,16 +9,17 @@ import { otherLangHref, routerBase, urlLang } from './lib/site'
 
 const lang = urlLang()
 
-// A visitor who chose Arabic before, landing on an English address: take them to the same page in Arabic.
+// Arabic is the default. A visitor who switched to English before (an explicit choice, saved by the
+// language toggle) and lands on an Arabic address is taken to the same page in English.
 let redirect = false
 try {
-  redirect = lang === 'en' && localStorage.getItem('dha:lang') === 'ar' && !navigator.webdriver
+  redirect = lang === 'ar' && localStorage.getItem('dha:lang-choice') === 'en' && !navigator.webdriver
 } catch {
   /* storage unavailable */
 }
 
 if (redirect) {
-  window.location.replace(otherLangHref('ar'))
+  window.location.replace(otherLangHref('en'))
 } else {
   // Pre-rendered pages carry their head tags for crawlers; the app renders its own, so drop those to avoid duplicates.
   document.querySelectorAll('head [data-seo]').forEach((el) => el.remove())

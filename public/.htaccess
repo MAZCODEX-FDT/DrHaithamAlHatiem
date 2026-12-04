@@ -12,6 +12,10 @@ DirectoryIndex index.html
   RewriteCond %{HTTP_HOST} ^(?:www\.)?(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
+  # Arabic moved from /ar/ to the root (English is now under /en/): keep old links and rankings
+  RewriteRule ^ar/?$ / [L,R=301]
+  RewriteRule ^ar/(.*)$ /$1 [L,R=301]
+
   # Every public page is a pre-rendered folder (/about/ → about/index.html).
   # Anything else (e.g. /dashboard) loads the app shell, which routes in the browser.
   RewriteCond %{REQUEST_FILENAME} !-f

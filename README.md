@@ -60,14 +60,14 @@ The dashboard manages website content only:
 There are no patient, appointment or treatment records.
 
 ### SEO and GEO (search engines and AI assistants)
-- **Two languages, two sets of addresses:** English at `/…`, Arabic at `/ar/…`. The language switch moves to the same page in the other language, and a visitor's choice is remembered.
+- **Two languages, two sets of addresses:** Arabic (the default) at `/…`, English at `/en/…`. The old `/ar/…` addresses redirect (301) to the root. The language switch moves to the same page in the other language, and a visitor who switches to English is remembered.
 - **Pre-rendered HTML:** `npm run prerender` (run by the deploy workflow after `vite build`) opens every public page in both languages in a headless browser and saves the finished HTML. Crawlers that don't run JavaScript still read the full text.
 - **Every page has:**
   - its own title, description and canonical address;
   - `hreflang` links between English and Arabic;
   - Open Graph tags;
   - schema.org data (`src/lib/schema.ts`): Physician, Person, MedicalClinic per clinic with its days, MedicalWebPage, MedicalCondition, FAQPage, Article and BreadcrumbList.
-- **Generated at build:** `vite build` writes `sitemap.xml` (every public page in both languages, with `hreflang` alternates) and `robots.txt` (AI crawlers welcome; `/dashboard` and `/ar/dashboard` excluded) into `dist/`, from the page list in `scripts/seo.ts`, so they exist on Vercel too. The pre-render step adds `llms.txt` and `llms-full.txt` (plain summaries for AI assistants).
+- **Generated at build:** `vite build` writes `sitemap.xml` (every public page in both languages, with `hreflang` alternates) and `robots.txt` (AI crawlers welcome; `/dashboard` and `/en/dashboard` excluded) into `dist/`, from the page list in `scripts/seo.ts`, so they exist on Vercel too. The pre-render step adds `llms.txt` and `llms-full.txt` (plain summaries for AI assistants).
 - **Service pages** carry long-form content and FAQs from `src/data/serviceContent.ts`: what it is, causes, diagnosis, treatment, recovery, when to see a surgeon. It is static content, edited in code rather than in the dashboard. Update `REVIEWED` in `src/lib/schema.ts` when the doctor re-reviews it.
 - **`robots.txt` only takes effect at a domain root.** Move the site to its own domain (and set `SITE_URL`), then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 

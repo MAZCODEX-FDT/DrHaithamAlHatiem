@@ -173,22 +173,17 @@ interface I18n {
 const Ctx = createContext<I18n | null>(null)
 
 export function LangProvider({ lang, children }: { lang: Lang; children: ReactNode }) {
-  // the address decides the language (/ar/… is Arabic); switching loads the same page at the other address
+  // the address decides the language (/en/… is English, everything else Arabic); switching loads the same page at the other address
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
-    try {
-      localStorage.setItem('dha:lang', lang)
-    } catch {
-      /* ignore */
-    }
   }, [lang])
 
   const setLang = useCallback(
     (l: Lang) => {
       if (l === lang) return
       try {
-        localStorage.setItem('dha:lang', l)
+        localStorage.setItem('dha:lang-choice', l)
       } catch {
         /* ignore */
       }

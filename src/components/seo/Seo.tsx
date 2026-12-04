@@ -28,7 +28,7 @@ export function Seo({ title, description, path, image, type = 'website', jsonLd,
           <link data-seo="" rel="canonical" href={url} />
           <link data-seo="" rel="alternate" hrefLang="en" href={absUrl(path, 'en')} />
           <link data-seo="" rel="alternate" hrefLang="ar" href={absUrl(path, 'ar')} />
-          <link data-seo="" rel="alternate" hrefLang="x-default" href={absUrl(path, 'en')} />
+          <link data-seo="" rel="alternate" hrefLang="x-default" href={absUrl(path, 'ar')} />
         </>
       )}
       <meta data-seo="" property="og:type" content={type} />
