@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { createSeed } from './seed'
 import type { CollectionKey, DB, Settings } from './types'
+import { cairoToday, isLive } from '@/lib/schedule'
 
 /**
  * Single source of truth for the website and the dashboard.
@@ -147,13 +148,17 @@ export function useStore() {
 export function usePublicData() {
   const { db } = useStore()
   return useMemo(
-    () => ({
+    () => {
+      const today = cairoToday()
+      return {
       services: db.services.filter((s) => s.active).sort((a, b) => a.order - b.order),
-      tips: db.tips.filter((t) => t.published).sort((a, b) => b.date.localeCompare(a.date)),
+      // scheduled articles (future date) stay hidden until their day
+      tips: db.tips.filter((t) => isLive(t, today)).sort((a, b) => b.date.localeCompare(a.date)),
       reviews: db.reviews.filter((r) => r.status === 'approved'),
       faqs: db.faqs,
       settings: db.settings,
-    }),
+      }
+    },
     [db],
   )
 }

@@ -9,8 +9,9 @@
  */
 import type { Plugin } from 'vite'
 import { services, tips } from '../src/data/seed.ts'
+import { isLive } from '../src/lib/schedule.ts'
 
-export const LANGS = ['en', 'ar'] as const
+export const LANGS = ['ar', 'en'] as const
 export type Lang = (typeof LANGS)[number]
 
 const GITHUB_PAGES_URL = 'https://mazcodex-fdt.github.io/DrHaithamAlHatiem'
@@ -22,7 +23,8 @@ export function siteUrl(env: Record<string, string | undefined> = process.env) {
 }
 
 export const activeServices = services.filter((s) => s.active).sort((a, b) => a.order - b.order)
-export const publishedTips = tips.filter((t) => t.published)
+/** Articles live on the build day; scheduled ones join the sitemap and pre-render on a later build */
+export const publishedTips = tips.filter((t) => isLive(t))
 
 /**
  * Every public route (router paths, the same in both languages). The dashboard is not
@@ -40,7 +42,7 @@ export const routes = [
 ]
 
 /** Absolute URL of a route in a language, with the trailing slash the pre-rendered pages are served at */
-export const urlOf = (site: string, route: string, lang: Lang) => `${site}${lang === 'ar' ? '/ar' : ''}${route === '/' ? '' : route}/`
+export const urlOf = (site: string, route: string, lang: Lang) => `${site}${lang === 'en' ? '/en' : ''}${route === '/' ? '' : route}/`
 
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -53,7 +55,7 @@ export function sitemapXml(site: string, today = new Date().toISOString().slice(
     <lastmod>${lastmod(route)}</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="${xml(urlOf(site, route, 'en'))}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${xml(urlOf(site, route, 'ar'))}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${xml(urlOf(site, route, 'en'))}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${xml(urlOf(site, route, 'ar'))}"/>
   </url>`,
     ),
   )
@@ -67,7 +69,7 @@ ${entries.join('\n')}
 /** robots.txt only takes effect at a domain root; `base` is the deploy base path ('/' or '/Repo/') */
 export function robotsTxt(site: string, base = '/') {
   const privatePaths = `Disallow: ${base}dashboard
-Disallow: ${base}ar/dashboard`
+Disallow: ${base}en/dashboard`
   return `# Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /

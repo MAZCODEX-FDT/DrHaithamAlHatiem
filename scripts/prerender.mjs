@@ -60,7 +60,7 @@ page.on('pageerror', (e) => errors.push(e.message))
 const rendered = []
 for (const lang of LANGS) {
   for (const route of routes) {
-    const path = `${BASE}${lang === 'ar' ? 'ar' : ''}${route === '/' ? (lang === 'ar' ? '/' : '') : (lang === 'ar' ? route : route.slice(1))}`
+    const path = `${BASE}${lang === 'en' ? 'en' : ''}${route === '/' ? (lang === 'en' ? '/' : '') : (lang === 'en' ? route : route.slice(1))}`
     await page.goto(origin + path, { waitUntil: 'networkidle' })
     await page.waitForSelector('h1', { timeout: 15000 })
     await page.waitForTimeout(800)
@@ -73,7 +73,7 @@ for (const lang of LANGS) {
       return '<!doctype html>\n' + document.documentElement.outerHTML
     })
     const h1 = await page.locator('h1').first().innerText()
-    const out = join(DIST, lang === 'ar' ? 'ar' : '', route === '/' ? '' : route.slice(1), 'index.html')
+    const out = join(DIST, lang === 'en' ? 'en' : '', route === '/' ? '' : route.slice(1), 'index.html')
     await mkdir(join(out, '..'), { recursive: true })
     await writeFile(out, html)
     rendered.push({ lang, route, h1: h1.replace(/\s+/g, ' ').slice(0, 60) })
@@ -117,7 +117,7 @@ ${publishedTips.map((t) => `- [${t.title.en}](${urlOf(`/guide/${t.slug}`, 'en')}
 - [About ${d.name.en}](${urlOf('/about', 'en')})
 - [Clinics, days and directions](${urlOf('/contact', 'en')})
 - [Full text of the service pages](${SITE}/llms-full.txt)
-- Arabic version of every page: ${SITE}/ar/
+- Arabic version of every page (the default): ${SITE}/
 
 Medical information on this site is general and reviewed by ${d.name.en}; it does not replace a consultation.
 `

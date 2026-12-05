@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import clsx from 'clsx'
+import { isLive, isScheduled } from '@/lib/schedule'
 import { ExternalLink, FileText, Plus } from 'lucide-react'
 import { uid, useStore } from '@/data/store'
 import { iso } from '@/data/seed'
@@ -37,7 +38,9 @@ export default function TipsCms() {
             <article key={t.id} className={clsx('flex flex-col rounded-[22px] bg-white p-6 ring-1 ring-navy/[0.06]', !t.published && 'opacity-70')}>
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-blue-20 px-3 py-1 text-xs font-semibold text-navy">{t.category.en || 'Uncategorised'}</span>
-                <span className={clsx('text-xs font-semibold', t.published ? 'text-emerald-700' : 'text-amber-700')}>{t.published ? '● Published' : '○ Draft'}</span>
+                <span className={clsx('text-xs font-semibold', isScheduled(t) ? 'text-sky-700' : t.published ? 'text-emerald-700' : 'text-amber-700')}>
+                  {isScheduled(t) ? `◷ Scheduled · ${fmtDate(t.date)}` : t.published ? '● Published' : '○ Draft'}
+                </span>
               </div>
               <h3 className="mt-5 text-lg leading-snug font-semibold text-navy">{t.title.en || 'Untitled'}</h3>
               <p className="mt-1 text-sm text-deep" dir="rtl" style={{ fontFamily: 'var(--font-arabic)' }}>
@@ -49,7 +52,7 @@ export default function TipsCms() {
                   {fmtDate(t.date)} · {t.readMins} min
                 </span>
                 <Toggle checked={t.published} onChange={(v) => patch('tips', t.id, { published: v })} />
-                {t.published && (
+                {isLive(t) && (
                   <a href={withBase(`/guide/${t.slug}`)} target="_blank" className="grid h-9 w-9 place-items-center rounded-full text-navy hover:bg-blue-20" aria-label="View">
                     <ExternalLink size={15} />
                   </a>
@@ -122,7 +125,7 @@ function TipDrawer({ value, isNew, onClose, onSave, onDelete }: { value: Tip | n
             <Field label="Slug">
               <input className="field" value={d.slug} onChange={(e) => set({ slug: slugify(e.target.value) })} placeholder="auto" />
             </Field>
-            <Field label="Date">
+            <Field label="Publish date">
               <input type="date" className="field" value={d.date} onChange={(e) => set({ date: e.target.value })} />
             </Field>
             <Field label="Read time (min)">
@@ -130,6 +133,7 @@ function TipDrawer({ value, isNew, onClose, onSave, onDelete }: { value: Tip | n
             </Field>
           </div>
           <Toggle checked={d.published} onChange={(v) => set({ published: v })} label="Published" />
+          <p className="text-xs text-deep">A published article with a future publish date is scheduled: it appears on the website on that day.</p>
           <p className="rounded-2xl bg-blue-20 p-4 text-xs leading-relaxed text-navy">
             Tone of voice: clear, calm, expert. Plain words first, medical terms explained. No guaranteed outcomes, no fear tactics — medical advertising rules apply.
           </p>
