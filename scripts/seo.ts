@@ -9,6 +9,7 @@
  */
 import type { Plugin } from 'vite'
 import { services, tips } from '../src/data/seed.ts'
+import { isLive } from '../src/lib/schedule.ts'
 
 export const LANGS = ['ar', 'en'] as const
 export type Lang = (typeof LANGS)[number]
@@ -22,7 +23,8 @@ export function siteUrl(env: Record<string, string | undefined> = process.env) {
 }
 
 export const activeServices = services.filter((s) => s.active).sort((a, b) => a.order - b.order)
-export const publishedTips = tips.filter((t) => t.published)
+/** Articles live on the build day; scheduled ones join the sitemap and pre-render on a later build */
+export const publishedTips = tips.filter((t) => isLive(t))
 
 /**
  * Every public route (router paths, the same in both languages). The dashboard is not
