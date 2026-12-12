@@ -952,7 +952,7 @@ export const settings: Settings = {
     },
   },
   whatsapp: '201060934438',
-  email: 'clinic@drhaithamalhatiem.com',
+  email: 'haitamalhatiem@gmail.com',
   phones: ['010 6093 4438'],
   branches: [
     {
@@ -962,7 +962,7 @@ export const settings: Settings = {
       days: ['sat', 'mon', 'wed'],
       from: '16:00',
       phones: [],
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=New%20Giza%20Medical%20City',
+      mapUrl: 'https://www.google.com/maps/place/NEWGIZA+MEDIPARK/@29.9901638,31.0642233,17z/data=!4m6!3m5!1s0x145851004049dab1:0x23f3433635cc611d!8m2!3d29.9901638!4d31.0642233',
     },
     {
       id: 'br-arab-contractors',
@@ -971,7 +971,7 @@ export const settings: Settings = {
       days: ['sun', 'tue'],
       from: '14:00',
       phones: [],
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%20%D8%A7%D9%84%D9%85%D9%82%D8%A7%D9%88%D9%84%D9%88%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8',
+      mapUrl: 'https://www.google.com/maps/place/Arab+Contractors+Medical+Centre/@30.0541947,31.2965303,17z/data=!4m6!3m5!1s0x14583c4000000001:0xb9013e8e0b1ba3e9!8m2!3d30.0541947!4d31.2965303',
     },
     {
       id: 'br-misr-university',
@@ -980,7 +980,7 @@ export const settings: Settings = {
       days: ['sat', 'mon', 'thu'],
       from: '14:00',
       phones: [],
-      mapUrl: 'https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89%20%D8%B3%D8%B9%D8%A7%D8%AF%20%D9%83%D9%81%D8%A7%D9%81%D9%8A%20%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D9%8A',
+      mapUrl: 'https://www.google.com/maps/place/The+Memorial+Souad+Kafafi+University+Hospital/@29.9974119,30.9659736,17z/data=!4m6!3m5!1s0x1458573fca14f8dd:0x5b4426c019012200!8m2!3d29.9974119!4d30.9659736',
     },
   ],
   stats: [
@@ -990,9 +990,10 @@ export const settings: Settings = {
     { id: 'st-4', value: 100, suffix: '%', label: { en: 'Patients personally followed up', ar: 'من المرضى بمتابعة شخصية' } },
   ],
   social: {
-    instagram: 'https://instagram.com/',
-    facebook: 'https://facebook.com/',
-    google: 'https://g.page/',
+    instagram: 'https://www.instagram.com/dr.haitamalhatiem/',
+    facebook: 'https://www.facebook.com/DrHaithamElHatiem',
+    // the clinic's Google Business Profile, once it is claimed and verified ('' hides the button)
+    google: '',
   },
   announcement: {
     en: 'New: same-visit Doppler scans every clinic day.',

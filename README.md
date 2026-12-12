@@ -1,6 +1,6 @@
 # Dr. Haitham AlHatiem — Vascular & Endovascular Surgery
 
-Bilingual (English / Arabic) website and clinic dashboard for Dr. Haitham AlHatiem, consultant vascular surgeon (FRCS, UK).
+Bilingual (Arabic / English) website for Dr. Haitham AlHatiem, consultant vascular surgeon (FRCS, UK).
 
 **Stack:** Vite · React 19 · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis smooth scroll · React Bits · Motion
 
@@ -46,18 +46,13 @@ Every booking and message goes to the clinic's WhatsApp. That covers the floatin
 
 Floating **WhatsApp** and **Call** buttons sit on every page. With more than one phone number, Call lists every branch's numbers.
 
-### Dashboard (`/dashboard`)
-The dashboard manages website content only:
-- **Overview:** content summary, where bookings go, branches at a glance.
-- **Services, Health tips, Reviews:** edit what the site shows.
-- **Settings:**
-  - doctor profile;
-  - clinic WhatsApp (receives all bookings) and email;
-  - clinic phone numbers;
-  - **clinics**: any number, each with a name, an address, its clinic days, a start time, a Google Maps link and optional numbers of its own;
-  - social links, announcement bar and homepage figures.
+### Content
+All content lives in code and ships with every build, so every visitor sees the same thing:
+- `src/data/seed.ts`: services, patient-guide articles, reviews, FAQs and settings (doctor profile, WhatsApp, email, phones, clinics with days, times and Google Maps links, social links, announcement, homepage figures).
+- `src/data/serviceContent.ts`: long-form service pages.
+- `src/data/videos.ts` + `public/videos/`: the doctor's reels and podcast clips on each service page and the About page (720p web copies with the cover as poster; nothing downloads until play).
 
-There are no patient, appointment or treatment records.
+Edit, commit and deploy. (The old in-browser dashboard saved edits only in the editor's own browser, so it was removed.)
 
 ### SEO and GEO (search engines and AI assistants)
 - **Two languages, two sets of addresses:** Arabic (the default) at `/…`, English at `/en/…`. The old `/ar/…` addresses redirect (301) to the root. The language switch moves to the same page in the other language, and a visitor who switches to English is remembered.
@@ -68,7 +63,7 @@ There are no patient, appointment or treatment records.
   - Open Graph tags;
   - schema.org data (`src/lib/schema.ts`): Physician, Person, MedicalClinic per clinic with its days, MedicalWebPage, MedicalCondition, FAQPage, Article and BreadcrumbList.
 - **Generated at build:** `vite build` writes `sitemap.xml` (every public page in both languages, with `hreflang` alternates) and `robots.txt` (AI crawlers welcome; `/dashboard` and `/en/dashboard` excluded) into `dist/`, from the page list in `scripts/seo.ts`, so they exist on Vercel too. The pre-render step adds `llms.txt` and `llms-full.txt` (plain summaries for AI assistants).
-- **Service pages** carry long-form content and FAQs from `src/data/serviceContent.ts`: what it is, causes, diagnosis, treatment, recovery, when to see a surgeon. It is static content, edited in code rather than in the dashboard. Update `REVIEWED` in `src/lib/schema.ts` when the doctor re-reviews it.
+- **Service pages** carry long-form content and FAQs from `src/data/serviceContent.ts`: what it is, causes, diagnosis, treatment, recovery, when to see a surgeon. It is static content, edited in code. Update `REVIEWED` in `src/lib/schema.ts` when the doctor re-reviews it.
 - **`robots.txt` only takes effect at a domain root.** Move the site to its own domain (and set `SITE_URL`), then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ### Analytics (optional)
@@ -80,8 +75,6 @@ In GA4, turn off **Admin → Data streams → Enhanced measurement → Page view
 
 ## Before going live
 
-- **Website content is stored in the browser only** (`localStorage`, see `src/data/store.tsx`), so dashboard edits are visible only on the device that made them. To publish edits for every visitor, either put the content behind a small API (replace `load`/`save` in `useStore()`), or edit the defaults in `src/data/seed.ts` and redeploy.
-- **The dashboard login is a front-end demo gate** (`src/pages/dashboard/DashboardApp.tsx`, password `vascular2026`). It is not security: anyone reading the page source can find it. Production needs server-side authentication.
 - **Clinic photos are placeholders.** Replace `public/brand/consultation-room.jpg`, `waiting-area.jpg` and `credentials-wall.jpg` with real photos at the same names.
 - **Clinics:** New Giza (Sat/Mon/Wed from 4 PM), Arab Contractors Hospital (Sun/Tue from 2 PM) and Misr University Hospital – Souad Kafafi (Sat/Mon/Thu from 2 PM) are in `src/data/seed.ts`. Their map links are Google Maps searches; replace them with exact share links when available. Social links are still generic.
 

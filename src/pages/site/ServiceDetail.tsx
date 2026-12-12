@@ -10,6 +10,8 @@ import NotFound from './NotFound'
 import { BookingSection } from '@/components/site/BookingRequest'
 import { Seo } from '@/components/seo/Seo'
 import { serviceContent } from '@/data/serviceContent'
+import { serviceVideos } from '@/data/videos'
+import { VideoSection } from '@/components/site/Videos'
 import { breadcrumbs, faqPage, REVIEWED, servicePage } from '@/lib/schema'
 
 // A separate chunk: the long-form service content only downloads on service pages
@@ -114,6 +116,8 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
+
+      <VideoSection videos={serviceVideos[service.id] ?? []} />
 
       {more && <ServiceInDepth sections={more.sections} faqs={more.faqs} title={tr(service.title)} />}
 

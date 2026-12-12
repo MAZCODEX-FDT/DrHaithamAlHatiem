@@ -6,6 +6,8 @@ import { usePublicData } from '@/data/store'
 import { useI18n } from '@/lib/i18n'
 import { Clinic, CtaBand, Journey, Values } from './home/Sections'
 import { withBase } from '@/lib/base'
+import { intro } from '@/data/videos'
+import { VideoSection } from '@/components/site/Videos'
 
 import { Seo } from '@/components/seo/Seo'
 import { breadcrumbs, doctorPerson } from '@/lib/schema'
@@ -75,6 +77,8 @@ export default function About() {
           </Reveal>
         </div>
       </section>
+
+      <VideoSection videos={[intro]} />
 
       <PulseLine className="h-24" color="#8DAFBC" scrub pulseAt={0.62} />
       <Values />
