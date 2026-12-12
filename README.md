@@ -76,7 +76,7 @@ In GA4, turn off **Admin → Data streams → Enhanced measurement → Page view
 ## Before going live
 
 - **Clinic photos are placeholders.** Replace `public/brand/consultation-room.jpg`, `waiting-area.jpg` and `credentials-wall.jpg` with real photos at the same names.
-- **Clinics:** New Giza (Sat/Mon/Wed from 4 PM), Arab Contractors Hospital (Sun/Tue from 2 PM) and Misr University Hospital – Souad Kafafi (Sat/Mon/Thu from 2 PM) are in `src/data/seed.ts`. Their map links point at each place on Google Maps (New Giza uses NEWGIZA MEDIPARK; confirm that is the right building). Branch phone numbers are still empty.
+- **Clinics:** New Giza (Sat/Mon/Wed from 4 PM), Arab Contractors Hospital (Sun/Tue from 2 PM) and Misr University Hospital – Souad Kafafi (Sat/Mon/Thu from 12 PM) are in `src/data/seed.ts`. Their map links point at each place on Google Maps (New Giza uses NEWGIZA MEDIPARK; confirm that is the right building). Branch phone numbers are still empty.
 
 ## Brand
 
