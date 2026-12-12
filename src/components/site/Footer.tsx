@@ -23,14 +23,18 @@ export function Footer() {
             {[
               { href: settings.social.instagram, Icon: Instagram, label: 'Instagram' },
               { href: settings.social.facebook, Icon: Facebook, label: 'Facebook' },
-            ].map(({ href, Icon, label }) => (
+            ]
+              .filter(({ href }) => href)
+              .map(({ href, Icon, label }) => (
               <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-white/20 transition hover:bg-white hover:text-navy">
                 <Icon width={18} height={18} />
               </a>
             ))}
-            <a href={settings.social.google} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold ring-1 ring-white/20 transition hover:bg-white hover:text-navy">
-              Google <ArrowUpRight size={14} />
-            </a>
+            {settings.social.google && (
+              <a href={settings.social.google} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold ring-1 ring-white/20 transition hover:bg-white hover:text-navy">
+                Google <ArrowUpRight size={14} />
+              </a>
+            )}
           </div>
         </div>
 
@@ -91,9 +95,6 @@ export function Footer() {
           <span>
             © {year} {tr(settings.doctor.name)}. {t('footer.rights')}
           </span>
-          <Link to="/dashboard" className="underline-offset-4 hover:text-white hover:underline">
-            {t('footer.dashboard')}
-          </Link>
         </div>
       </div>
     </footer>
