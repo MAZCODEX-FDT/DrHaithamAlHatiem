@@ -984,7 +984,7 @@ export const settings: Settings = {
     },
   ],
   stats: [
-    { id: 'st-1', value: 15, suffix: '+', label: { en: 'Years in vascular surgery', ar: 'عاماً في جراحة الأوعية' } },
+    { id: 'st-1', value: 20, suffix: '+', label: { en: 'Years in vascular surgery', ar: 'عاماً في جراحة الأوعية' } },
     { id: 'st-2', value: 15, suffix: ' min', label: { en: 'Doppler scan, same visit', ar: 'دقيقة لفحص الدوبلر' } },
     { id: 'st-3', value: 8, suffix: '', label: { en: 'Specialised services', ar: 'خدمات متخصصة' } },
     { id: 'st-4', value: 100, suffix: '%', label: { en: 'Patients personally followed up', ar: 'من المرضى بمتابعة شخصية' } },
