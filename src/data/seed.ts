@@ -978,7 +978,7 @@ export const settings: Settings = {
       name: { en: 'Misr University Hospital Clinic', ar: 'عيادة مستشفى جامعة مصر' },
       address: { en: 'Misr University Hospital (Souad Kafafi Hospital)', ar: 'مستشفى جامعة مصر (مستشفى سعاد كفافي)' },
       days: ['sat', 'mon', 'thu'],
-      from: '14:00',
+      from: '12:00',
       phones: [],
       mapUrl: 'https://www.google.com/maps/place/The+Memorial+Souad+Kafafi+University+Hospital/@29.9974119,30.9659736,17z/data=!4m6!3m5!1s0x1458573fca14f8dd:0x5b4426c019012200!8m2!3d29.9974119!4d30.9659736',
     },
