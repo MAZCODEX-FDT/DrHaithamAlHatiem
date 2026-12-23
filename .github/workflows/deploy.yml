@@ -9,7 +9,8 @@ name: Build and deploy to Bluehost
 #     SITE_URL        public address, default https://drhaithamelhatiem.com
 #     FTP_SERVER_DIR  folder on the server, default ./ (an FTP account whose home is public_html)
 #     FTP_SECURITY    strict (default) or loose, if the server's certificate name does not match FTP_SERVER
-#     VITE_GA4_ID / VITE_META_PIXEL_ID  analytics, off unless set
+#     VITE_GA4_ID       Google Analytics, default the clinic's own property (G-BGMTMX7NKM)
+#     VITE_META_PIXEL_ID  Meta pixel, off unless set
 
 on:
   push:
@@ -40,12 +41,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # sitemap.xml and robots.txt are written by the build. Analytics stay off unless the
-      # repository variables VITE_GA4_ID / VITE_META_PIXEL_ID are set
+      # sitemap.xml and robots.txt are written by the build. The Meta pixel stays off unless the
+      # repository variable VITE_META_PIXEL_ID is set
       - run: npm run build
         env:
           VITE_SITE_URL: ${{ env.SITE_URL }}
-          VITE_GA4_ID: ${{ vars.VITE_GA4_ID }}
+          VITE_GA4_ID: ${{ vars.VITE_GA4_ID || 'G-BGMTMX7NKM' }}
           VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
       # Every public page, in English and Arabic, is rendered to static HTML for search engines and
       # AI crawlers, plus llms.txt and llms-full.txt. 404.html stays the bare app shell, which

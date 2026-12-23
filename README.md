@@ -67,6 +67,8 @@ Edit, commit and deploy. (The old in-browser dashboard saved edits only in the e
 - **`robots.txt` only takes effect at a domain root.** Move the site to its own domain (and set `SITE_URL`), then submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
 ### Analytics (optional)
+The deploy to Bluehost uses the clinic's own Google Analytics property (`G-BGMTMX7NKM`, in `.github/workflows/deploy.yml`); the repository variable `VITE_GA4_ID` overrides it.
+
 Google Analytics 4 and the Meta Pixel load only when `VITE_GA4_ID` / `VITE_META_PIXEL_ID` are set (`src/lib/analytics.ts`), only on the public pages (never on `/dashboard`), and never during the pre-render. They send:
 - a page view on every page change in the app (GA4 `page_view`, Meta `PageView`);
 - a lead (GA4 `generate_lead`, Meta `Lead`) when a visitor taps a WhatsApp or phone link, or sends the booking or contact form. The `method` parameter says which: `whatsapp`, `phone`, `booking_form`, `contact_form`.
