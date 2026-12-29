@@ -10,7 +10,7 @@ name: Build and deploy to Bluehost
 #     FTP_SERVER_DIR  folder on the server, default ./ (an FTP account whose home is public_html)
 #     FTP_SECURITY    strict (default) or loose, if the server's certificate name does not match FTP_SERVER
 #     VITE_GA4_ID       Google Analytics, default the clinic's own property (G-BGMTMX7NKM)
-#     VITE_META_PIXEL_ID  Meta pixel, off unless set
+#     VITE_META_PIXEL_ID  Meta pixel, default the clinic's own (2978430385858987)
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
         env:
           VITE_SITE_URL: ${{ env.SITE_URL }}
           VITE_GA4_ID: ${{ vars.VITE_GA4_ID || 'G-BGMTMX7NKM' }}
-          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID }}
+          VITE_META_PIXEL_ID: ${{ vars.VITE_META_PIXEL_ID || '2978430385858987' }}
       # Every public page, in English and Arabic, is rendered to static HTML for search engines and
       # AI crawlers, plus llms.txt and llms-full.txt. 404.html stays the bare app shell, which
       # .htaccess serves for other paths (e.g. /dashboard), and the app then routes.
