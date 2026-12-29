@@ -68,6 +68,8 @@ export function startAnalytics() {
     fbq.disablePushState = true
     window.fbq = window._fbq = fbq
     addScript('https://connect.facebook.net/en_US/fbevents.js')
+    // no automatic button or form events: Meta gets page views only (patient privacy)
+    fbq('set', 'autoConfig', false, PIXEL_ID)
     fbq('init', PIXEL_ID)
   }
   return true
@@ -87,11 +89,10 @@ export function trackPageView() {
 
 export type LeadMethod = 'whatsapp' | 'phone' | 'booking_form' | 'contact_form'
 
-/** A visitor reached out: GA4 `generate_lead`, Meta `Lead` */
+/** A visitor reached out: GA4 `generate_lead` (not sent to Meta) */
 export function trackLead(method: LeadMethod) {
   if (!started) return
   if (GA4_ID) window.gtag?.('event', 'generate_lead', { method, send_to: GA4_ID })
-  if (PIXEL_ID) window.fbq?.('track', 'Lead', { content_name: method })
 }
 
 /** Which kind of lead a clicked link is, if any */
